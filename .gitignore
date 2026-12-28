@@ -1,0 +1,18 @@
+# 测试生成的占位进程与测试程序
+tests/*.exe
+tests/*.pdb
+
+# 测试运行产生的临时目录与日志
+tests/*-data/
+tests/*-docs/
+tests/test-output.txt
+tests/ui-*.png
+tests/v*.png
+
+# 编辑器 / 系统文件
+.vs/
+*.user
+*.suo
+*.cache
+Thumbs.db
+Desktop.ini
