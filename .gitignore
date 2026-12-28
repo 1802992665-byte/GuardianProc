@@ -9,6 +9,9 @@ tests/test-output.txt
 tests/ui-*.png
 tests/v*.png
 
+# 本地多位数构建输出（Release 附件从这里取）
+dist/
+
 # 编辑器 / 系统文件
 .vs/
 *.user

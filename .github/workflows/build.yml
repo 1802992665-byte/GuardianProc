@@ -23,7 +23,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GuardianProc
-          path: GuardianProc.exe
+          path: |
+            GuardianProc.exe
+            dist/GuardianProc-x86.exe
+            dist/GuardianProc-x64.exe
           if-no-files-found: error
 
 # 说明：tests\run-tests.ps1 依赖本机桌面上的 ToDesk / 向日葵 / UU 远程快捷方式和真实输入空闲状态，

@@ -8,8 +8,9 @@ GuardianProc 是一款面向 Windows 的远控软件智能守护工具：电脑�
 
 ## 下载
 
-- 直接运行单文件：[GuardianProc.exe](./GuardianProc.exe)（Windows 10/11，约 225.5 KB）
-- 想自行编译见下方「构建」一节；每次 push / pull request 时 GitHub Actions 也会自动编译并上传 `GuardianProc.exe` 构建产物
+- 通用版本（AnyCPU，32 位 / 64 位 Windows 均可运行）：[GuardianProc.exe](./GuardianProc.exe)（Windows 10/11，约 225.5 KB）
+- 按位数单独构建的版本：[Releases](https://github.com/1802992665-byte/GuardianProc/releases/latest) 里的 `GuardianProc-x86.exe`（32 位）与 `GuardianProc-x64.exe`（64 位）
+- 想自行编译见下方「构建」一节；每次 push / pull request 时 GitHub Actions 会自动编译三种构建并上传产物
 
 ![GuardianProc 守护中心](./docs/screenshots/dashboard.png)
 
@@ -185,11 +186,15 @@ GuardianProc 是原「远程软件保护」的升级更名版本，首次运行�
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-- 输出：[GuardianProc.exe](./GuardianProc.exe)（单文件，约 225.5 KB / 230,912 字节，AnyCPU，无外部依赖 DLL）
+- 输出（`build.ps1` 一次编译三种位数，均无外部依赖 DLL）：
+  - `GuardianProc.exe`：AnyCPU，约 225.5 KB / 230,912 字节，放在根目录并提交到仓库
+  - `dist\GuardianProc-x86.exe`：32 位专用构建
+  - `dist\GuardianProc-x64.exe`：64 位专用构建
+- `dist\` 不提交到仓库（已加入 `.gitignore`），仅用于本地构建和 Release 附件上传
 - 源文件：`src\*.cs`（C# 5 语法，兼容 .NET Framework 4.x 自带编译器）；`ThemeControls.cs` 实现太阳/月亮变形按钮与圆形扩散遮罩，`Widgets.cs` 的 `HeroPanel` 绘制扁平的墨蓝状态卡，`Controls.cs` 实现侧栏滑动指示条，`Native.cs` 内含双主题色板、`CubicBezierEase` 求解器、`Ui.DrawBrandMark` 品牌标记绘制和启动项迁移，`MainForm.cs` 内含详情页、圆角窗口与静默自启动
 - 图标：`assets\app.ico`，用 `python assets\make_icon.py` 重新生成（奶油纸面 + 墨色 G + 陶土橙圆点的扁平标记）
 - 应用清单 `src\app.manifest`：`asInvoker`、系统 DPI 感知、Windows 10/11 兼容、Common Controls v6
-- 持续集成：`.github/workflows/build.yml` 在 `windows-latest` 上运行 `build.ps1` 并上传 `GuardianProc.exe` 产物；测试依赖本机桌面环境，未放进 CI
+- 持续集成：`.github/workflows/build.yml` 在 `windows-latest` 上运行 `build.ps1` 并上传 AnyCPU / x86 / x64 三个产物；测试依赖本机桌面环境，未放进 CI
 
 ## 测试
 
@@ -235,10 +240,11 @@ powershell -ExecutionPolicy Bypass -File .\tests\run-tests.ps1
 ```text
 GuardianProc/                     （仓库根目录；本机文件夹名仍为“远程控制软件保护”）
 ├─ GuardianProc.exe              最终可执行文件（v1.0）
+├─ dist/                         本地构建的 x86 / x64 版本（已忽略，不提交）
 ├─ README.md
 ├─ build.ps1                     一键编译脚本
 ├─ .gitignore / .gitattributes / .editorconfig
-├─ .github/workflows/build.yml    GitHub Actions：编译并上传 exe 产物
+├─ .github/workflows/build.yml    GitHub Actions：编译并上传三个 exe 产物
 ├─ assets/                       应用图标与生成脚本
 ├─ docs/screenshots/             浅色/深色成品界面截图
 ├─ src/                          应用源码
