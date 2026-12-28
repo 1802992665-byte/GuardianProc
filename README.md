@@ -32,12 +32,6 @@ GuardianProc 是一款面向 Windows 的远控软件守护工具：电脑长时�
 | 深色模式 | 标题栏的小太阳 / 月亮按钮一键切换浅色与深色模式，选择自动保存 |
 | 其他细节 | 单实例运行、配置自动保存、配置损坏自动恢复与备份、文件缺失提示、重复添加去重、日志持久化、日志复制/清空、恢复默认规则、暂停/恢复自动守护 |
 
-## 详情页
-
-![GuardianProc 详情页](./docs/screenshots/details.png)
-
-侧栏中的「详情」页面介绍 GuardianProc 是做什么的，页面底部标注作者博客：www.yuhouyu.top。
-
 ## 使用方式
 
 1. 双击 [GuardianProc.exe](./GuardianProc.exe)。程序为当前用户运行。
@@ -134,14 +128,6 @@ GuardianProc 是一款面向 Windows 的远控软件守护工具：电脑长时�
 
 界面日志保留本次运行最近 300 条；日志文件按行追加。`config.json` 中的 `DarkMode` 记录当前主题，`Disabled` 记录每个软件是否被禁用。删除 `GuardianProc` 注册表值或关闭界面开关都会取消开机自启。
 
-### 从「远程软件保护 / RemoteGuard」更名后的迁移
-
-GuardianProc 是原「远程软件保护」的升级更名版本，首次运行会自动完成以下兼容处理：
-
-- **配置与日志**：如果 `%APPDATA%\GuardianProc` 中还没有配置，会把旧目录 `%APPDATA%\RemoteGuard` 的 `config.json` 和 `guard.log` 复制过来；旧目录原样保留作为备份，不会被删除或覆盖。
-- **开机自启动**：如果检测到旧值 `HKCU\...\Run\RemoteGuard`，会改写成 `HKCU\...\Run\GuardianProc` 并指向新的 `GuardianProc.exe`，随后移除旧值，避免出现两个重复启动项。
-- **旧快捷方式**：之前固定到桌面或开始菜单的快捷方式可能仍指向旧文件名，需要重新指向 `GuardianProc.exe`。
-
 ## 构建
 
 环境：Windows 10/11，已安装 .NET Framework 4.8（系统自带 `csc.exe`，无需安装 .NET SDK 或 Visual Studio）。
@@ -158,16 +144,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 - 源文件：`src\*.cs`（C# 5 语法，兼容 .NET Framework 4.x 自带编译器）
 - 图标：`assets\app.ico`，用 `python assets\make_icon.py` 重新生成
 - 持续集成：`.github/workflows/build.yml` 在 `windows-latest` 上运行 `build.ps1`，并上传三种构建产物
-
-## 测试
-
-核心逻辑测试位于 `tests\GuardTests.cs`，用占位进程代替真实远控软件，不会启动 ToDesk、向日葵或 UU 远程：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tests\run-tests.ps1
-```
-
-注意：其中 `TestRealDesktopScan` 会扫描桌面并断言本机存在 ToDesk、向日葵远程控制、网易 UU 远程的快捷方式；换到其他机器运行时，请按实际安装情况调整或删除这一项。
 
 ## 注意事项
 
