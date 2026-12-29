@@ -162,4 +162,4 @@ GuardianProc/
 
 ## 欢迎反馈 / Star
 
-如果 GuardianProc 对你有帮助，欢迎到 [GitHub 仓库](https://github.com/1802992665-byte/GuardianProc) 点个 Star；发现问题或有建议，可以在 [Issues](https://github.com/1802992665-byte/GuardianProc/issues) 反馈。
+如果觉得好用，欢迎点个 Star 支持一下；发现问题或有建议，欢迎提 [Issue](https://github.com/1802992665-byte/GuardianProc/issues)。
