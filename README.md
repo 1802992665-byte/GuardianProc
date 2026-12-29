@@ -159,3 +159,7 @@ GuardianProc/
 ├─ src/                          应用源码
 └─ tests/                        核心逻辑测试与 UI 测试辅助源码
 ```
+
+## 欢迎反馈 / Star
+
+如果 GuardianProc 对你有帮助，欢迎到 [GitHub 仓库](https://github.com/1802992665-byte/GuardianProc) 点个 Star；发现问题或有建议，可以在 [Issues](https://github.com/1802992665-byte/GuardianProc/issues) 反馈。
